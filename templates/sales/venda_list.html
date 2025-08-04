@@ -1,0 +1,40 @@
+{% extends 'core/base_transaction_list.html' %}
+{% load static %}
+
+{% block title %}Vendas{% endblock %}
+
+{% block table_headers %}
+    <th>Data</th>
+    <th>Hora</th>
+    <th>Descrição</th>
+    <th>Categoria</th>
+    <th>Qtd</th>
+    <th>Valor Unit.</th>
+    <th>Valor Total</th>
+    <th>Cliente</th>
+    <th>Pagamento</th>
+    <th>Ações</th>
+{% endblock %}
+
+{% block table_body %}
+    <tr>
+        <td colspan="10" class="text-end">
+            <a href="{% url 'sales:inativas' %}" class="btn btn-outline-secondary btn-sm mb-2">
+                <i class="fas fa-ban me-1"></i> Vendas Canceladas
+            </a>
+            <a href="{% url create_url %}" class="btn btn-primary btn-sm mb-2">
+                <i class="fas fa-plus me-2"></i> Novo
+            </a>
+        </td>
+    </tr>
+    {{ block.super }}
+{% endblock %}
+
+{% block transaction_data %}
+    <td>{{ item.quantidade }}</td>
+    <td>R$ {{ item.valor_unitario }}</td>
+    <td>R$ {{ item.valor_total }}</td>
+    <td>{{ item.cliente|default:"-" }}</td>
+{% endblock %}
+
+{% block empty_colspan %}10{% endblock %} 

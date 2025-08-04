@@ -1,0 +1,14 @@
+{% extends 'core/base_transaction_list.html' %}
+{% load static %}
+
+{% block title %}Despesas{% endblock %}
+
+{% block transaction_headers %}
+    <th>Valor</th>
+{% endblock %}
+
+{% block transaction_data %}
+    <td>R$ {{ item.valor }}</td>
+{% endblock %}
+
+{% block empty_colspan %}7{% endblock %} 

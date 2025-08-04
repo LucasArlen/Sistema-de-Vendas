@@ -1,0 +1,20 @@
+{% extends 'core/base_transaction_list.html' %}
+{% load static %}
+
+{% block title %}Vendas Canceladas{% endblock %}
+
+{% block transaction_headers %}
+    <th>Qtd</th>
+    <th>Valor Unit.</th>
+    <th>Valor Total</th>
+    <th>Cliente</th>
+{% endblock %}
+
+{% block transaction_data %}
+    <td>{{ item.quantidade }}</td>
+    <td>R$ {{ item.valor_unitario }}</td>
+    <td>R$ {{ item.valor_total }}</td>
+    <td>{{ item.cliente|default:"-" }}</td>
+{% endblock %}
+
+{% block empty_colspan %}10{% endblock %} 

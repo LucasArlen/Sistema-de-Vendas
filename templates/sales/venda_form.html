@@ -1,0 +1,24 @@
+{% extends 'core/base_transaction_form.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block info_adicional %}
+<div class="col-md-6">
+    <label for="{{ form.cliente.id_for_label }}" class="form-label">{{ form.cliente.label }}</label>
+    {{ form.cliente }}
+</div>
+{% endblock %}
+
+{% block valores %}
+<div class="col-md-6">
+    <label for="{{ form.quantidade.id_for_label }}" class="form-label">{{ form.quantidade.label }}</label>
+    {{ form.quantidade }}
+</div>
+<div class="col-md-6">
+    <label for="{{ form.valor_unitario.id_for_label }}" class="form-label">{{ form.valor_unitario.label }}</label>
+    {{ form.valor_unitario }}
+</div>
+{% endblock %}
+
+{% block back_url %}sales:vendas_list{% endblock %}

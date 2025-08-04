@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Venda #{{ venda.id }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Venda #{{ venda.id }}</h1>
+        <div>
+            <a href="{% url 'sales:vendas_update' venda.pk %}" class="btn btn-warning">
+                <i class="fas fa-edit me-2"></i> Editar
+            </a>
+            <a href="{% url 'sales:vendas_list' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i> Voltar
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3">Informações da Venda</h5>
+                    <table class="table">
+                        <tr>
+                            <th>Data:</th>
+                            <td>{{ venda.data|date:"d/m/Y" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Hora:</th>
+                            <td>{{ venda.hora|time:"H:i" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Descrição:</th>
+                            <td>{{ venda.descricao }}</td>
+                        </tr>
+                        <tr>
+                            <th>Categoria:</th>
+                            <td>{{ venda.get_categoria_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Quantidade:</th>
+                            <td>{{ venda.quantidade }}</td>
+                        </tr>
+                        <tr>
+                            <th>Valor Unitário:</th>
+                            <td>R$ {{ venda.valor_unitario }}</td>
+                        </tr>
+                        <tr>
+                            <th>Valor Total:</th>
+                            <td>R$ {{ venda.valor_total }}</td>
+                        </tr>
+                        <tr>
+                            <th>Forma de Pagamento:</th>
+                            <td>{{ venda.get_forma_pagamento_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Cliente:</th>
+                            <td>{{ venda.cliente|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Vendedor:</th>
+                            <td>{{ venda.vendedor.username }}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="mb-3">Observações</h5>
+                    {% if venda.observacoes %}
+                        <p>{{ venda.observacoes }}</p>
+                    {% else %}
+                        <p class="text-muted">Nenhuma observação registrada.</p>
+                    {% endif %}
+
+                    <h5 class="mt-4 mb-3">Informações do Sistema</h5>
+                    <table class="table">
+                        <tr>
+                            <th>ID:</th>
+                            <td>#{{ venda.id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Criado em:</th>
+                            <td>{{ venda.created_at|date:"d/m/Y H:i" }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

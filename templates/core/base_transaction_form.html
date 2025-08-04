@@ -1,0 +1,103 @@
+{% extends 'core/base_form.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">{{ title }}</h1>
+        <a href="{% url back_url %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i> Voltar
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <!-- Informações Básicas -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Informações Básicas</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="{{ form.data.id_for_label }}" class="form-label">{{ form.data.label }}</label>
+                                        {{ form.data }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="{{ form.hora.id_for_label }}" class="form-label">{{ form.hora.label }}</label>
+                                        {{ form.hora }}
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="{{ form.descricao.id_for_label }}" class="form-label">{{ form.descricao.label }}</label>
+                                        {{ form.descricao }}
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="{{ form.categoria.id_for_label }}" class="form-label">{{ form.categoria.label }}</label>
+                                        {{ form.categoria }}
+                                    </div>
+                                    {% block info_adicional %}{% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Valores e Pagamento -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Valores e Pagamento</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    {% block valores %}{% endblock %}
+                                    <div class="col-12">
+                                        <label for="{{ form.forma_pagamento.id_for_label }}" class="form-label">{{ form.forma_pagamento.label }}</label>
+                                        {{ form.forma_pagamento }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Observações -->
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Observações</h6>
+                            </div>
+                            <div class="card-body">
+                                {{ form.observacoes }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger mt-3">
+                        <h6 class="mb-2">Por favor, corrija os erros abaixo:</h6>
+                        {% for field in form %}
+                            {% if field.errors %}
+                                <div class="mb-1">
+                                    <strong>{{ field.label }}:</strong>
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i> Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

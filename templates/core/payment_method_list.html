@@ -1,0 +1,35 @@
+{% extends 'core/base_list.html' %}
+{% load static %}
+
+{% block title %}Formas de Pagamento{% endblock %}
+
+{% block table_headers %}
+    <th>Nome</th>
+    <th>Descrição</th>
+{% endblock %}
+
+{% block table_body %}
+    {% for payment_method in object_list %}
+    <tr>
+        <td>{{ payment_method.name }}</td>
+        <td>{{ payment_method.description|default:"-" }}</td>
+        <td>
+            <div class="btn-group">
+                <a href="{% url 'core:payment-methods_detail' payment_method.pk %}" class="btn btn-sm btn-info" title="Ver detalhes">
+                    <i class="fas fa-eye"></i>
+                </a>
+                <a href="{% url 'core:payment-methods_update' payment_method.pk %}" class="btn btn-sm btn-warning" title="Editar">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <a href="{% url 'core:payment-methods_delete' payment_method.pk %}" class="btn btn-sm btn-danger" title="Excluir">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3" class="text-center">Nenhuma forma de pagamento cadastrada.</td>
+    </tr>
+    {% endfor %}
+{% endblock %}
