@@ -18,9 +18,11 @@
                         {{ form|crispy }}
                         
                         <div class="d-flex justify-content-between mt-4">
-                            <a href="{% url cancel_url %}" class="btn btn-secondary">
-                                <i class="fas fa-times"></i> Cancelar
-                            </a>
+                            {% if cancel_url %}
+                                <a href="{% url cancel_url %}" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </a>
+                            {% endif %}
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-save"></i> Salvar
                             </button>
@@ -31,4 +33,4 @@
         </div>
     </div>
 </div>
-{% endblock %} 
+{% endblock %}

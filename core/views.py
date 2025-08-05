@@ -150,7 +150,9 @@ class TransacaoCRUDMixin(CRUDMixin):
     
     def form_valid(self, form):
         # Método comum para salvar o usuário nas transações
-        form.instance.usuario = self.request.user
+        # Verificar se o form tem instance (CreateView e UpdateView)
+        if hasattr(form, 'instance'):
+            form.instance.usuario = self.request.user
         response = super().form_valid(form)
         messages.success(self.request, self.success_message)
         return response

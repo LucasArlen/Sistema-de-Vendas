@@ -15,7 +15,7 @@ class DespesaListView(TransacaoListView):
     model = Despesa
     template_name = 'expenses/despesa_list.html'
     context_object_name = 'despesas'
-    title = 'Lista de Despesas'
+    title = 'Despesas'
     success_message = 'Despesa listada com sucesso!'
 
     def get_context_data(self, **kwargs):
@@ -33,6 +33,12 @@ class DespesaCreateView(TransacaoCreateView):
     success_url = reverse_lazy('expenses:despesas_list')
     title = 'Nova Despesa'
     success_message = 'Despesa registrada com sucesso!'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['back_url'] = 'expenses:despesas_list'
+        context['cancel_url'] = 'expenses:despesas_list'
+        return context
 
 class DespesaUpdateView(TransacaoUpdateView):
     model = Despesa
@@ -41,6 +47,12 @@ class DespesaUpdateView(TransacaoUpdateView):
     success_url = reverse_lazy('expenses:despesas_list')
     title = 'Editar Despesa'
     success_message = 'Despesa atualizada com sucesso!'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['back_url'] = 'expenses:despesas_list'
+        context['cancel_url'] = 'expenses:despesas_list'
+        return context
 
 class DespesaDeleteView(TransacaoDeleteView):
     model = Despesa

@@ -1,40 +1,77 @@
 {% extends 'core/base_transaction_list.html' %}
-{% load static %}
 
 {% block title %}Vendas{% endblock %}
 
-{% block table_headers %}
-    <th>Data</th>
-    <th>Hora</th>
-    <th>Descrição</th>
-    <th>Categoria</th>
-    <th>Qtd</th>
-    <th>Valor Unit.</th>
-    <th>Valor Total</th>
-    <th>Cliente</th>
-    <th>Pagamento</th>
-    <th>Ações</th>
-{% endblock %}
-
-{% block table_body %}
-    <tr>
-        <td colspan="10" class="text-end">
-            <a href="{% url 'sales:inativas' %}" class="btn btn-outline-secondary btn-sm mb-2">
-                <i class="fas fa-ban me-1"></i> Vendas Canceladas
-            </a>
-            <a href="{% url create_url %}" class="btn btn-primary btn-sm mb-2">
-                <i class="fas fa-plus me-2"></i> Novo
-            </a>
-        </td>
-    </tr>
-    {{ block.super }}
+{% block transaction_headers %}
+    <th><i class="fas fa-sort-numeric-up me-1"></i>Qtd</th>
+    <th><i class="fas fa-dollar-sign me-1"></i>Valor Unit.</th>
+    <th><i class="fas fa-calculator me-1"></i>Valor Total</th>
+    <th><i class="fas fa-user me-1"></i>Cliente</th>
 {% endblock %}
 
 {% block transaction_data %}
-    <td>{{ item.quantidade }}</td>
-    <td>R$ {{ item.valor_unitario }}</td>
-    <td>R$ {{ item.valor_total }}</td>
-    <td>{{ item.cliente|default:"-" }}</td>
+    <td>
+        <span class="badge bg-info">
+            <i class="fas fa-boxes me-1"></i>
+            {{ item.quantidade }}
+        </span>
+    </td>
+    <td>
+        <div class="fw-medium text-success">
+            <i class="fas fa-dollar-sign me-1"></i>
+            R$ {{ item.valor_unitario|floatformat:2 }}
+        </div>
+    </td>
+    <td>
+        <div class="fw-bold text-primary fs-6">
+            <i class="fas fa-calculator me-1"></i>
+            R$ {{ item.valor_total|floatformat:2 }}
+        </div>
+    </td>
+    <td>
+        {% if item.cliente %}
+            <div class="d-flex align-items-center">
+                <div class="avatar-sm me-2">
+                    <i class="fas fa-user-circle fa-lg text-primary"></i>
+                </div>
+                <div>
+                    <div class="fw-medium">{{ item.cliente }}</div>
+                </div>
+            </div>
+        {% else %}
+            <span class="text-muted fst-italic">
+                <i class="fas fa-user-slash me-1"></i>
+                Cliente não informado
+            </span>
+        {% endif %}
+    </td>
 {% endblock %}
 
-{% block empty_colspan %}10{% endblock %} 
+{% block extra_content %}
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-ban fa-2x text-warning mb-2"></i>
+                <h6 class="card-title">Vendas Canceladas</h6>
+                <p class="card-text text-muted">Visualize vendas que foram canceladas</p>
+                <a href="{% url 'sales:venda_inativa_list' %}" class="btn btn-outline-warning">
+                    <i class="fas fa-eye me-2"></i>Ver Canceladas
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-2x text-success mb-2"></i>
+                <h6 class="card-title">Relatórios</h6>
+                <p class="card-text text-muted">Analise o desempenho das vendas</p>
+                <button class="btn btn-outline-success" disabled>
+                    <i class="fas fa-chart-bar me-2"></i>Em Breve
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

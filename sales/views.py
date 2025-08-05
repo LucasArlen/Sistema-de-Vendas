@@ -15,7 +15,7 @@ class VendaListView(TransacaoListView):
     model = Venda
     template_name = 'sales/venda_list.html'
     context_object_name = 'vendas'
-    title = 'Lista de Vendas'
+    title = 'Vendas'
     success_message = 'Venda listada com sucesso!'
 
     def get_context_data(self, **kwargs):
@@ -37,6 +37,12 @@ class VendaCreateView(TransacaoCreateView):
     def form_valid(self, form):
         form.instance.vendedor = self.request.user
         return super().form_valid(form)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['back_url'] = 'sales:vendas_list'
+        context['cancel_url'] = 'sales:vendas_list'
+        return context
 
 class VendaUpdateView(TransacaoUpdateView):
     model = Venda
@@ -45,6 +51,12 @@ class VendaUpdateView(TransacaoUpdateView):
     success_url = reverse_lazy('sales:vendas_list')
     title = 'Editar Venda'
     success_message = 'Venda atualizada com sucesso!'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['back_url'] = 'sales:vendas_list'
+        context['cancel_url'] = 'sales:vendas_list'
+        return context
 
 class VendaDeleteView(TransacaoDeleteView):
     model = Venda
