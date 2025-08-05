@@ -35,51 +35,59 @@ O **Sistema Mercatta** é uma aplicação web completa para gestão comercial, d
 
 ### Pré-requisitos
 - Python 3.8+
-- pip
-- virtualenv (recomendado)
+- pip (gerenciador de pacotes Python)
 
-### Passos para Instalação
+### Passos para instalação
 
-1. **Clone o repositório:**
+1. **Clone o repositório**
    ```bash
-   git clone https://github.com/seu-usuario/mercatta-app.git
-   cd mercatta-app
+   git clone https://github.com/LucasArlen/Sistema-de-Vendas.git
+   cd Sistema-de-Vendas
    ```
 
-2. **Crie e ative o ambiente virtual:**
+2. **Crie um ambiente virtual**
    ```bash
    python -m venv venv
-   
-   # Windows
-   venv\Scripts\activate
-   
-   # Linux/Mac
-   source venv/bin/activate
+   source venv/bin/activate  # Linux/Mac
+   # ou
+   venv\Scripts\activate     # Windows
    ```
 
-3. **Instale as dependências:**
+3. **Instale as dependências**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Configure o banco de dados:**
+4. **Configure as variáveis de ambiente**
+   ```bash
+   # Copie o arquivo de exemplo
+   cp .env.example .env
+   
+   # Edite o arquivo .env e configure:
+   # - SECRET_KEY: Gere uma nova chave secreta
+   # - DEBUG: True para desenvolvimento, False para produção
+   # - ALLOWED_HOSTS: Hosts permitidos (separados por vírgula)
+   ```
+   
+   **⚠️ IMPORTANTE:** Nunca commite o arquivo `.env` no Git! Ele contém informações sensíveis.
+
+5. **Execute as migrações**
    ```bash
    python manage.py migrate
    ```
 
-5. **Crie um superusuário (opcional):**
+6. **Crie um superusuário (opcional)**
    ```bash
    python manage.py createsuperuser
    ```
 
-6. **Execute o servidor:**
+7. **Execute o servidor de desenvolvimento**
    ```bash
    python manage.py runserver
    ```
 
-7. **Acesse a aplicação:**
-   - Sistema: http://127.0.0.1:8000/
-   - Admin: http://127.0.0.1:8000/admin/
+8. **Acesse a aplicação**
+   - Abra seu navegador e vá para `http://127.0.0.1:8000/`
 
 ---
 
